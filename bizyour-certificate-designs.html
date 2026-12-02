@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>BizYour Certificate Designs — Internship, Go-Live & Team Selection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Caveat:wght@700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+  --bg:#E7EEFF; --bg2:#DCE7FF; --card:#FFFFFF; --ink:#0B1930; --muted:#5B6B84; --line:#C9D6F2;
+  --blue:#1E4EFF; --blue2:#173FCC; --green:#16A34A; --yellow:#FFC800; --navy:#0B1930;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0A1326; --bg2:#0D1A36; --card:#121E3A; --ink:#EEF3FF; --muted:#A9BAD6; --line:#24365E; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit}
+button,[role="button"]{min-height:44px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+
+/* TOP BAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:40px;height:40px;background:#0B1930;border-radius:10px;display:grid;place-items:center;flex:none}
+.logo-mark span{font-size:26px;font-weight:900;background:linear-gradient(135deg,#3DD68C,#2DD4FF 55%,#1E4EFF);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(22,163,74,.18)}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:14px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue2)}
+.btn:active{transform:translateY(1px)}
+
+/* INTRO */
+.intro{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch;margin-bottom:18px}
+.intro-main{background:var(--navy);color:#fff;border-radius:22px;padding:26px 26px 22px;position:relative;overflow:hidden}
+.intro-main::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.intro-main h1{margin:0;font-size:clamp(28px,4.5vw,46px);line-height:.95;letter-spacing:-.03em;font-weight:900}
+.intro-main h1 em{font-family:"DM Serif Display",serif;font-weight:400;font-style:italic;color:#FFD02F}
+.intro-main p{color:#C7D4F2;max-width:52ch;margin:12px 0 0;font-size:15.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 11px;border-radius:999px;font-size:12.5px;font-weight:700}
+.names-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.names-card h3{margin:0 0 4px;font-size:15px}
+.names-card p.sub{margin:0 0 14px;color:var(--muted);font-size:13px}
+.name-row{display:flex;gap:10px;padding:11px 0;border-top:1px dashed var(--line)}
+.name-row:first-of-type{border-top:none}
+.num{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none;color:#fff}
+.n1{background:#1E4EFF}.n2{background:#0B1930}.n3{background:#E9A800;color:#111}
+.name-row b{display:block;font-size:14px;line-height:1.3}
+.name-row span{font-size:12.5px;color:var(--muted);display:block;line-height:1.4}
+
+/* STUDIO */
+.studio{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.studio-head{padding:18px 20px 0}
+.studio-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.studio-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px 16px;border-bottom:1px solid var(--line)}
+.tab{flex:1;min-width:170px;border:2px solid var(--line);background:transparent;border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;color:var(--ink)}
+.tab small{display:block;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.tab strong{display:block;font-size:14.5px;line-height:1.25;margin-top:2px}
+.tab.active{border-color:var(--blue);background:#EEF3FF}
+@media (prefers-color-scheme: dark){ .tab.active{background:#1A2B52} }
+.studio-body{display:grid;grid-template-columns:300px 1fr;gap:0}
+.form{padding:18px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.form label{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.form input,.form textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 11px;font-size:14px;font-weight:600}
+.form textarea{resize:vertical;min-height:64px}
+.form input:focus,.form textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.fgroup{display:none;flex-direction:column;gap:12px}
+.fgroup.on{display:flex}
+.form .row2{display:grid;grid-template-columns:1fr;gap:12px}
+.hint{font-size:12px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 11px;line-height:1.5}
+.preview-pane{padding:20px;background:
+  radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);background-size:22px 22px;background-color:var(--bg2)}
+.preview-wrap{container-type:inline-size;max-width:860px;margin:0 auto}
+.preview-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+
+/* ============ CERTIFICATE BASE ============ */
+.cert{display:none;aspect-ratio:297/210;border-radius:6px;overflow:hidden;position:relative;box-shadow:0 24px 50px rgba(11,25,48,.28);text-align:center}
+.cert.on{display:block}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* --- FORMAL CERTIFICATE FAMILY (shared layout, accent per type) --- */
+.cert-formal{--acc:#1E4EFF;--acc-dark:#14348F;--gold:#C9A227;background:#FFFFFF;color:#0B1930;padding:1.6cqw}
+.cert-formal.accent-blue{--acc:#1E4EFF;--acc-dark:#14348F}
+.cert-formal.accent-teal{--acc:#0E7C6B;--acc-dark:#0A5A4E}
+.cert-formal.accent-gold{--acc:#8A6D1F;--acc-dark:#0B1930}
+.cert-frame{position:relative;height:100%;border:.32cqw solid #0B1930;padding:3.2cqw 4.6cqw 2.8cqw;display:flex;flex-direction:column;background:linear-gradient(180deg,#F4F8FF 0%,#FFFFFF 32%,#FFFFFF 100%)}
+.cert-frame::before{content:"";position:absolute;inset:1cqw;border:.14cqw solid var(--gold);pointer-events:none}
+.cert-frame::after{content:"";position:absolute;inset:1.45cqw;border:.08cqw solid rgba(11,25,48,.32);pointer-events:none}
+.corner{position:absolute;width:3.2cqw;height:3.2cqw;z-index:3;pointer-events:none}
+.corner::before{content:"";position:absolute;inset:0;border:.22cqw solid var(--gold);background:#fff}
+.corner::after{content:"";position:absolute;top:50%;left:50%;width:.95cqw;height:.95cqw;background:var(--acc);transform:translate(-50%,-50%) rotate(45deg)}
+.corner.tl{top:.6cqw;left:.6cqw}.corner.tr{top:.6cqw;right:.6cqw}.corner.bl{bottom:.6cqw;left:.6cqw}.corner.br{bottom:.6cqw;right:.6cqw}
+.watermark{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);font-size:34cqw;font-weight:900;line-height:1;color:var(--acc);opacity:.05;pointer-events:none;z-index:0}
+.cert-head{position:relative;z-index:2}
+.cert-head .bizrow{display:flex;align-items:center;justify-content:center;gap:1.4cqw}
+.cert-head .lm{width:4.6cqw;height:4.6cqw;min-width:20px;min-height:20px;background:#0B1930;border-radius:1cqw;display:grid;place-items:center;flex:none}
+.cert-head .lm span{font-size:3cqw;font-weight:900;background:linear-gradient(135deg,#3DD68C,#2DD4FF 55%,#1E4EFF);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.cert-head .bizname{font-size:2.7cqw;font-weight:800;letter-spacing:-.01em;text-align:left;line-height:1.1}
+.cert-head .bizname small{display:block;font-size:1.15cqw;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#5B6B84}
+.cert-word{margin-top:1.4cqw;font-size:1.65cqw;font-weight:700;letter-spacing:.55em;text-indent:.55em;color:var(--acc);text-transform:uppercase}
+.orn{display:flex;align-items:center;justify-content:center;gap:1.2cqw;margin:1cqw auto 0;width:44%}
+.orn::before,.orn::after{content:"";height:.12cqw;flex:1}
+.orn::before{background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.orn i{width:.8cqw;height:.8cqw;background:var(--gold);transform:rotate(45deg);flex:none}
+.cert-title{font-family:"Playfair Display",serif;font-size:4.4cqw;font-weight:700;color:#0B1930;margin:1.1cqw auto 0;line-height:1.12;position:relative;z-index:2;max-width:94%;overflow-wrap:break-word;word-break:break-word;text-wrap:balance}
+.certify-line{font-family:"Playfair Display",serif;font-style:italic;font-size:1.95cqw;color:#44557A;margin:1.7cqw 0 0;position:relative;z-index:2}
+.recipient{font-family:"Great Vibes",cursive;font-size:6.2cqw;line-height:1.15;color:var(--acc-dark);margin:.3cqw auto 0;padding:0 3cqw .4cqw;position:relative;z-index:2;display:inline-block;min-width:56%;border-bottom:.22cqw solid var(--gold)}
+.recipient-sub{font-size:1.45cqw;color:#5B6B84;margin-top:.9cqw;position:relative;z-index:2;letter-spacing:.02em}
+.cert-body{font-size:1.78cqw;line-height:1.55;color:#33456B;max-width:86%;margin:1.4cqw auto 0;position:relative;z-index:2}
+.cert-body b{color:#0B1930}
+.cert-foot{margin-top:auto;padding-top:2cqw;display:flex;align-items:flex-end;justify-content:space-between;gap:1.8cqw;position:relative;z-index:2}
+.foot-meta{text-align:left;font-size:1.38cqw;color:#5B6B84;line-height:1.7;min-width:19cqw}
+.foot-meta b{color:#0B1930}
+.sig-block{min-width:18.5cqw;text-align:center}
+.sig-script{font-family:"Caveat",cursive;font-size:2.8cqw;line-height:1;color:#0B1930;white-space:nowrap}
+.sig-role{border-top:.16cqw solid #0B1930;margin-top:.7cqw;padding-top:.6cqw;font-size:1.3cqw;font-weight:700;color:#0B1930;line-height:1.35}
+.sig-role small{display:block;font-weight:600;color:#5B6B84;font-size:1.18cqw}
+.seal-wrap{position:relative;flex:none;width:11.5cqw;height:11.5cqw;margin-bottom:1.4cqw}
+.ribbon{position:absolute;bottom:-1.9cqw;width:2.7cqw;height:4.8cqw;z-index:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.ribbon.rl{left:1.7cqw;background:var(--acc-dark);transform:rotate(14deg)}
+.ribbon.rr{right:1.7cqw;background:var(--acc);transform:rotate(-14deg)}
+.gold-seal{position:relative;z-index:1;width:11.5cqw;height:11.5cqw;min-width:54px;min-height:54px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#F9E7A1,#E3C565 38%,#C9A227 62%,#9A7B14 100%);box-shadow:inset 0 0 0 .35cqw rgba(255,255,255,.35),inset 0 -.6cqw 1.2cqw rgba(90,64,0,.35),0 .5cqw 1cqw rgba(11,25,48,.25);display:grid;place-items:center;color:#4A3600}
+.gold-seal .seal-in{width:9.3cqw;height:9.3cqw;border-radius:50%;border:.18cqw dashed rgba(74,54,0,.55);display:grid;place-items:center;text-align:center;font-size:1.12cqw;font-weight:800;line-height:1.3;letter-spacing:.05em;padding:.6cqw}
+.gold-seal .seal-in .star{font-size:1.6cqw;line-height:1.1}
+
+/* BELOW SECTIONS */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.card .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:5px 9px;border-radius:999px;margin-bottom:10px}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.7}
+.card button{margin-top:14px;width:100%}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.spec b{display:block;font-size:18px;letter-spacing:-.02em}
+.spec span{font-size:12.5px;color:var(--muted)}
+.note{margin-top:14px;background:#FFF7D6;border:1px solid #F0D060;color:#5C4700;border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.6}
+@media (prefers-color-scheme: dark){ .note{background:#2A2303;border-color:#6B5A10;color:#F5DE8A} }
+footer{margin-top:22px;color:var(--muted);font-size:12.5px;text-align:center}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#0B1930;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:.3s;z-index:50;max-width:92vw;text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+
+@media(max-width:900px){
+  .intro{grid-template-columns:1fr}
+  .studio-body{grid-template-columns:1fr}
+  .form{border-right:none;border-bottom:1px solid var(--line)}
+  .grid3,.specs{grid-template-columns:1fr 1fr}
+  .tab{min-width:140px}
+}
+@media(max-width:560px){ .grid3,.specs{grid-template-columns:1fr} .preview-pane{padding:12px} }
+@media print{
+  body{background:#fff} .topbar,.intro,.studio-head,.tabs,.form,.preview-actions,.grid3,.specs,.note,footer,#toast{display:none!important}
+  .studio,.preview-pane{border:none;background:#fff;padding:0} .wrap{padding:0;max-width:none}
+  .cert{box-shadow:none;border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand"><div class="logo-mark"><span>8</span></div> BizYour <span style="color:var(--muted);font-weight:700">/ Certificate Studio</span></div>
+    <div class="top-actions">
+      <span class="pill"><span class="dot"></span> 3 designs ready</span>
+      <span class="pill">A4 Landscape · Print-ready</span>
+    </div>
+  </div>
+
+  <section class="intro">
+    <div class="intro-main">
+      <h1>Asli certificate.<br/><em>Proper wala.</em></h1>
+      <p>Teeno certificates ab ek hi formal family me hain — double gold border, corner ornaments, embossed gold seal aur signature lines, BizYour website wale clean light-blue / navy look ke saath. Sirf accent colour alag hai: Internship blue, Go-Live teal, Selection navy-gold. Naam badlo, preview live dekho, PNG download karke bhej do.</p>
+      <div class="chips"><span class="chip">✦ Double border + gold seal</span><span class="chip">✦ Har certificate pe unique ID</span><span class="chip">✦ Ek set, teen accent colours</span></div>
+    </div>
+    <div class="names-card">
+      <h3>Naam kya rakhein? Ye final hai 👇</h3>
+      <p class="sub">Tumne jo teen types bataye, unke sahi professional naam:</p>
+      <div class="name-row"><div class="num n1">1</div><div><b>Certificate of Internship Completion</b><span>File: <span class="mono">BizYour_Internship_[Name].png</span></span></div></div>
+      <div class="name-row"><div class="num n2">2</div><div><b>Certificate of Successful Go-Live</b><span>Site live / changes ke liye · File: <span class="mono">BizYour_GoLive_[Business].png</span></span></div></div>
+      <div class="name-row"><div class="num n3">3</div><div><b>Certificate of Selection</b><span>Selected teams ke liye · File: <span class="mono">BizYour_Selected_[Team].png</span></span></div></div>
+    </div>
+  </section>
+
+  <section class="studio" id="studio">
+    <div class="studio-head">
+      <h2>Live Studio — har text likho, certificate banta jayega</h2>
+      <p>Ab certificate ka har text form se badal sakte ho — bada title, neeche wali date ka label + date, “This is to certify that” line aur gold seal ka text bhi. Type karte hi preview live update hoga.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-type="intern"><small>Design 01 · Classic Blue</small><strong>Internship Completion</strong></button>
+      <button class="tab" data-type="live"><small>Design 02 · Teal Green</small><strong>Successful Go-Live</strong></button>
+      <button class="tab" data-type="team"><small>Design 03 · Navy & Gold</small><strong>Team Selection</strong></button>
+    </div>
+
+    <div class="studio-body">
+      <!-- FORM -->
+      <div class="form">
+        <div class="fgroup on" id="f-intern">
+          <div><label>Certificate Title / Bada Title</label><input data-k="i_title" data-titlefit="1" value="Certificate of Internship Completion"/></div>
+          <div class="row2">
+            <div><label>Chhoti Heading (upar wali)</label><input data-k="i_certword" value="Certificate"/></div>
+            <div><label>Certify Line</label><input data-k="i_certify" value="This is to certify that"/></div>
+          </div>
+          <div><label>Intern ka naam</label><input data-k="i_name" value="Aarav Mehta"/></div>
+          <div><label>Role</label><input data-k="i_role" value="Product Design Intern"/></div>
+          <div class="row2">
+            <div><label>Duration</label><input data-k="i_dur" value="1 Aug – 30 Nov 2026"/></div>
+            <div><label>Team / Department</label><input data-k="i_dept" value="BizYour Product Team"/></div>
+          </div>
+          <div class="row2">
+            <div><label>Neeche Date ka Label</label><input data-k="i_datelabel" value="Date of Issue"/></div>
+            <div><label>Date (neeche dikhegi)</label><input data-k="i_date" value="2 December 2026"/></div>
+          </div>
+          <div class="row2">
+            <div><label>Gold Seal — Line 1</label><input data-k="i_seal1" value="OFFICIAL SEAL"/></div>
+            <div><label>Gold Seal — Line 2</label><input data-k="i_seal2" value="INTERNSHIP"/></div>
+          </div>
+          <div class="row2">
+            <div><label>Mentor / Signatory 1</label><input data-k="i_sign" value="Team BizYour"/></div>
+            <div><label>Signatory 2</label><input data-k="i_sign2" value="BizYour"/></div>
+          </div>
+        </div>
+        <div class="fgroup" id="f-live">
+          <div><label>Certificate Title / Bada Title</label><input data-k="l_title" data-titlefit="1" value="Certificate of Successful Go-Live"/></div>
+          <div class="row2">
+            <div><label>Chhoti Heading (upar wali)</label><input data-k="l_certword" value="Certificate"/></div>
+            <div><label>Certify Line</label><input data-k="l_certify" value="This is to certify that"/></div>
+          </div>
+          <div><label>Business ka naam</label><input data-k="l_name" value="Sharma General Store"/></div>
+          <div><label>Website / Page</label><input data-k="l_url" value="bizyour.in/sharma-general-store"/></div>
+          <div><label>Certificate wording (kya live / change hua)</label><textarea data-k="l_change">has successfully gone live on BizYour. Billing, live stock, udhaar tracking and UPI QR payment have been deployed, tested and verified by the business owner, and the website is now fully operational.</textarea></div>
+          <div class="row2">
+            <div><label>Neeche Date ka Label</label><input data-k="l_datelabel" value="Go-Live Date"/></div>
+            <div><label>Date (neeche dikhegi)</label><input data-k="l_date" value="2 Dec 2026"/></div>
+          </div>
+          <div class="row2">
+            <div><label>Gold Seal — Line 1</label><input data-k="l_seal1" value="GO-LIVE"/></div>
+            <div><label>Gold Seal — Line 2</label><input data-k="l_seal2" value="VERIFIED"/></div>
+          </div>
+          <div class="row2">
+            <div><label>Signatory 1</label><input data-k="l_sign" value="Team BizYour"/></div>
+            <div><label>Signatory 2</label><input data-k="l_sign2" value="BizYour"/></div>
+          </div>
+        </div>
+        <div class="fgroup" id="f-team">
+          <div><label>Certificate Title / Bada Title</label><input data-k="t_title" data-titlefit="1" value="Certificate of Selection"/></div>
+          <div class="row2">
+            <div><label>Chhoti Heading (upar wali)</label><input data-k="t_certword" value="Certificate"/></div>
+            <div><label>Certify Line</label><input data-k="t_certify" value="This is to certify that"/></div>
+          </div>
+          <div><label>Naam / Team ka naam</label><input data-k="t_name" value="Team Pixel Pioneers"/></div>
+          <div><label>Kis ke liye select hue</label><input data-k="t_for" value="BizYour Campus Builders — Cohort 1"/></div>
+          <div class="row2">
+            <div><label>Category</label><input data-k="t_cat" value="Design & Development"/></div>
+          </div>
+          <div class="row2">
+            <div><label>Neeche Date ka Label</label><input data-k="t_datelabel" value="Date of Selection"/></div>
+            <div><label>Date (neeche dikhegi)</label><input data-k="t_date" value="2 Dec 2026"/></div>
+          </div>
+          <div class="row2">
+            <div><label>Gold Seal — Line 1</label><input data-k="t_seal1" value="OFFICIAL SEAL"/></div>
+            <div><label>Gold Seal — Line 2</label><input data-k="t_seal2" value="SELECTED"/></div>
+          </div>
+          <div class="row2">
+            <div><label>Signatory 1</label><input data-k="t_sign" value="Team BizYour"/></div>
+            <div><label>Signatory 2</label><input data-k="t_sign2" value="BizYour"/></div>
+          </div>
+        </div>
+        <div class="row2">
+          <div><label>Certificate ID</label><input id="certIdInput" value="BY-2026-0142"/></div>
+          <div><label>&nbsp;</label><button class="btn" id="newIdBtn" style="width:100%">↻ New ID</button></div>
+        </div>
+        <div class="hint">💡 <b>Tip:</b> Form me sabse upar <b>Certificate Title</b> hai — jaise “Certificate of Website Launch” likhoge to preview ka bada title wahi ho jayega. Neeche date ke liye <b>label + date dono</b> alag fields hain (jaise label “Launch Date”, date “5 Dec 2026”). Lamba title likhne par font apne aap chhota ho jata hai, border se bahar nahi jayega. Har certificate pe unique ID chhapta hai — records me wahi ID note kar lena.</div>
+      </div>
+
+      <!-- PREVIEW -->
+      <div class="preview-pane">
+        <div class="preview-wrap">
+          <div id="capture">
+
+          <!-- CERT 1 -->
+          <div class="cert cert-formal accent-blue on" id="cert-intern">
+            <div class="cert-frame">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <div class="watermark">8</div>
+              <div class="cert-head">
+                <div class="bizrow"><div class="lm"><span>8</span></div><div class="bizname">BizYour<small>bizyour.in</small></div></div>
+                <div class="cert-word" data-b="i_certword">Certificate</div>
+                <div class="orn"><i></i></div>
+              </div>
+              <h2 class="cert-title" data-b="i_title">Certificate of Internship Completion</h2>
+              <p class="certify-line" data-b="i_certify">This is to certify that</p>
+              <div><span class="recipient" data-b="i_name">Aarav Mehta</span></div>
+              <p class="cert-body">has successfully completed an internship as <b data-b="i_role">Product Design Intern</b> with the <b data-b="i_dept">BizYour Product Team</b>, from <b data-b="i_dur">1 Aug – 30 Nov 2026</b>, demonstrating dedication, professional conduct and commendable performance throughout the tenure.</p>
+              <div class="cert-foot">
+                <div class="foot-meta"><span data-b="i_datelabel">Date of Issue</span><br/><b data-b="i_date">2 December 2026</b><br/>Certificate ID · <span class="mono" data-b="cid" style="font-weight:700;color:#0B1930">BY-2026-0142</span></div>
+                <div class="sig-block"><div class="sig-script" data-b="i_sign">Team BizYour</div><div class="sig-role"><span data-b="i_sign">Team BizYour</span><small>Mentor · BizYour</small></div></div>
+                <div class="seal-wrap"><span class="ribbon rl"></span><span class="ribbon rr"></span><div class="gold-seal"><div class="seal-in"><span>BIZYOUR<br/><span class="star">★</span><br/><span data-b="i_seal1">OFFICIAL SEAL</span><br/><span data-b="i_seal2">INTERNSHIP</span></span></div></div></div>
+                <div class="sig-block"><div class="sig-script" data-b="i_sign2">BizYour</div><div class="sig-role"><span data-b="i_sign2">BizYour</span><small>Authorised Signatory · BizYour</small></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CERT 2 -->
+          <div class="cert cert-formal accent-teal" id="cert-live">
+            <div class="cert-frame">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <div class="watermark">8</div>
+              <div class="cert-head">
+                <div class="bizrow"><div class="lm"><span>8</span></div><div class="bizname">BizYour<small>bizyour.in</small></div></div>
+                <div class="cert-word" data-b="l_certword">Certificate</div>
+                <div class="orn"><i></i></div>
+              </div>
+              <h2 class="cert-title" data-b="l_title">Certificate of Successful Go-Live</h2>
+              <p class="certify-line" data-b="l_certify">This is to certify that</p>
+              <div><span class="recipient" data-b="l_name">Sharma General Store</span></div>
+              <div class="recipient-sub">Website · <span class="mono" data-b="l_url">bizyour.in/sharma-general-store</span></div>
+              <p class="cert-body" data-b="l_change">has successfully gone live on BizYour. Billing, live stock, udhaar tracking and UPI QR payment have been deployed, tested and verified by the business owner, and the website is now fully operational.</p>
+              <div class="cert-foot">
+                <div class="foot-meta"><span data-b="l_datelabel">Go-Live Date</span><br/><b data-b="l_date">2 Dec 2026</b><br/>Certificate ID · <span class="mono" data-b="cid" style="font-weight:700;color:#0B1930">BY-2026-0142</span></div>
+                <div class="sig-block"><div class="sig-script" data-b="l_sign">Team BizYour</div><div class="sig-role"><span data-b="l_sign">Team BizYour</span><small>BizYour</small></div></div>
+                <div class="seal-wrap"><span class="ribbon rl"></span><span class="ribbon rr"></span><div class="gold-seal"><div class="seal-in"><span>BIZYOUR<br/><span class="star">★</span><br/><span data-b="l_seal1">GO-LIVE</span><br/><span data-b="l_seal2">VERIFIED</span></span></div></div></div>
+                <div class="sig-block"><div class="sig-script" data-b="l_sign2">BizYour</div><div class="sig-role"><span data-b="l_sign2">BizYour</span><small>Authorised Signatory · BizYour</small></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CERT 3 -->
+          <div class="cert cert-formal accent-gold" id="cert-team">
+            <div class="cert-frame">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <div class="watermark">8</div>
+              <div class="cert-head">
+                <div class="bizrow"><div class="lm"><span>8</span></div><div class="bizname">BizYour<small>bizyour.in</small></div></div>
+                <div class="cert-word" data-b="t_certword">Certificate</div>
+                <div class="orn"><i></i></div>
+              </div>
+              <h2 class="cert-title" data-b="t_title">Certificate of Selection</h2>
+              <p class="certify-line" data-b="t_certify">This is to certify that</p>
+              <div><span class="recipient" data-b="t_name">Team Pixel Pioneers</span></div>
+              <p class="cert-body">has been duly <b>selected</b> for <b data-b="t_for">BizYour Campus Builders — Cohort 1</b> in the <b data-b="t_cat">Design &amp; Development</b> category, in recognition of the merit, skill and potential demonstrated during the selection process. We warmly welcome them to the BizYour programme.</p>
+              <div class="cert-foot">
+                <div class="foot-meta"><span data-b="t_datelabel">Date of Selection</span><br/><b data-b="t_date">2 Dec 2026</b><br/>Certificate ID · <span class="mono" data-b="cid" style="font-weight:700;color:#0B1930">BY-2026-0142</span></div>
+                <div class="sig-block"><div class="sig-script" data-b="t_sign">Team BizYour</div><div class="sig-role"><span data-b="t_sign">Team BizYour</span><small>Selection Committee · BizYour</small></div></div>
+                <div class="seal-wrap"><span class="ribbon rl"></span><span class="ribbon rr"></span><div class="gold-seal"><div class="seal-in"><span>BIZYOUR<br/><span class="star">★</span><br/><span data-b="t_seal1">OFFICIAL SEAL</span><br/><span data-b="t_seal2">SELECTED</span></span></div></div></div>
+                <div class="sig-block"><div class="sig-script" data-b="t_sign2">BizYour</div><div class="sig-role"><span data-b="t_sign2">BizYour</span><small>Authorised Signatory · BizYour</small></div></div>
+              </div>
+            </div>
+          </div>
+
+          </div>
+        </div>
+        <div class="preview-actions">
+          <button class="btn primary" id="dlBtn">⬇ Download PNG</button>
+          <button class="btn" id="printTipBtn">📄 Paper copy tip</button>
+          <button class="btn" id="copyBtn">Copy certificate details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE CARDS -->
+  <div class="grid3">
+    <div class="card">
+      <span class="tag" style="background:#E3EBFF;color:#1E4EFF">01 · Internship</span>
+      <h3>Certificate of Internship Completion</h3>
+      <p>Internship khatm hone par do. Classic blue accent ke saath formal certificate — double gold border, embossed seal aur do signature lines. Intern ke portfolio / LinkedIn ke liye perfect.</p>
+      <ul><li>Naam, role, duration, team likho</li><li>Mentor + authorised signatory, dono ki lines ready hain</li><li>Best for: interns, trainees, apprentices</li></ul>
+      <button class="btn" data-goto="intern">Ye design use karo →</button>
+    </div>
+    <div class="card">
+      <span class="tag" style="background:#DDF2EC;color:#0A5A4E">02 · Site Live / Changes</span>
+      <h3>Certificate of Successful Go-Live</h3>
+      <p>Jab kisi business ki site live ho jaye ya requested changes deploy + verify ho jayein. Wahi formal frame, teal-green accent aur “GO-LIVE VERIFIED” gold seal — client ko proper proof milta hai ki kaam ho gaya.</p>
+      <ul><li>Business name + live URL dikhta hai</li><li>Certificate wording 2–3 line me likho</li><li>Best for: website launch, change acceptance, handover</li></ul>
+      <button class="btn" data-goto="live">Ye design use karo →</button>
+    </div>
+    <div class="card">
+      <span class="tag" style="background:#F3E9C8;color:#7A5B00">03 · Selected Teams</span>
+      <h3>Certificate of Selection</h3>
+      <p>Jab koi team / banda select ho — hackathon, campus program, partner ya core team. Navy-gold accent wala sabse premium formal design, “SELECTED” gold seal ke saath.</p>
+      <ul><li>Team ya bande ka naam bade script font me</li><li>Program / cohort + category likho</li><li>Best for: selections, shortlists, onboarding</li></ul>
+      <button class="btn" data-goto="team">Ye design use karo →</button>
+    </div>
+  </div>
+
+  <div class="specs">
+    <div class="spec"><b>A4 Landscape</b><span>297 × 210 mm · sahi print size</span></div>
+    <div class="spec"><b>PNG Download</b><span>Studio se 1-click, high-res</span></div>
+    <div class="spec"><b>Unique ID</b><span>Har certificate pe alag BY-ID</span></div>
+    <div class="spec"><b>Verify page — aage ke liye</b><span>bizyour.in/verify bana lo to ID se check hoga</span></div>
+  </div>
+
+  <div class="note">⚠️ <b>Ek zaroori baat:</b> Ye designs ready hain, lekin certificate tabhi issue karna jab kaam sach me complete / live / select ho — aur har certificate ka ID apne records me note karke rakhna. Signatory ka asli naam upar form me “Signatory” field se badal sakte ho.</div>
+
+  <footer>BizYour · bizyour.in — Billing, stock, udhaar, GST &amp; reports in one app. Certificate designs v2 · Formal edition.</footer>
+</div>
+<div id="toast"></div>
+
+<script>
+var current='intern';
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600);}
+function selectType(type){
+  current=type;
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('active',b.dataset.type===type)});
+  document.querySelectorAll('.fgroup').forEach(function(g){g.classList.remove('on')});
+  document.getElementById('f-'+type).classList.add('on');
+  document.querySelectorAll('.cert').forEach(function(c){c.classList.remove('on')});
+  document.getElementById('cert-'+type).classList.add('on');
+}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){selectType(b.dataset.type)})});
+document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){selectType(b.dataset.goto);document.getElementById('studio').scrollIntoView({behavior:'smooth'})})});
+function fitTitle(el,text){
+  var len=(text||'').trim().length;
+  var size=4.4;
+  if(len>62) size=2.65; else if(len>52) size=3.0; else if(len>44) size=3.35; else if(len>36) size=3.8; else if(len>30) size=4.1;
+  el.style.fontSize=size+'cqw';
+}
+document.querySelectorAll('[data-k]').forEach(function(inp){
+  inp.addEventListener('input',function(){
+    var k=inp.dataset.k, v=inp.value;
+    document.querySelectorAll('[data-b="'+k+'"]').forEach(function(el){el.textContent=v; if(inp.hasAttribute('data-titlefit')) fitTitle(el,v);});
+  });
+  if(inp.hasAttribute('data-titlefit')){
+    document.querySelectorAll('[data-b="'+inp.dataset.k+'"]').forEach(function(el){fitTitle(el,inp.value);});
+  }
+});
+var cidInput=document.getElementById('certIdInput');
+function setCid(v){document.querySelectorAll('[data-b="cid"]').forEach(function(el){el.textContent=v});}
+cidInput.addEventListener('input',function(){setCid(cidInput.value)});
+document.getElementById('newIdBtn').addEventListener('click',function(){
+  var id='BY-2026-'+String(Math.floor(1000+Math.random()*9000));
+  cidInput.value=id; setCid(id); toast('New Certificate ID: '+id);
+});
+document.getElementById('printTipBtn').addEventListener('click',function(){toast('PNG download karke browser ya print shop se A4 landscape, fit-to-page par chhaap sakte ho');});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var cert=document.getElementById('cert-'+current);
+  var text='BizYour Certificate — '+cert.innerText.replace(/\s+/g,' ').trim();
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast('Certificate details copy ho gaye ✓')});}
+  else{toast('Copy is browser me available nahi hai');}
+});
+document.getElementById('dlBtn').addEventListener('click',function(){
+  var el=document.getElementById('cert-'+current);
+  if(typeof html2canvas==='undefined'){toast('Download library load nahi hui — Paper copy tip wala button use karo');return;}
+  toast('PNG ban raha hai…');
+  html2canvas(el,{scale:2,backgroundColor:null,useCORS:true}).then(function(canvas){
+    var a=document.createElement('a');
+    a.download='BizYour_Certificate_'+current+'_'+(cidInput.value||'cert')+'.png';
+    a.href=canvas.toDataURL('image/png'); a.click();
+    toast('PNG download ho gaya ✓');
+  }).catch(function(){toast('PNG nahi bana — screenshot le lo ya dobara try karo');});
+});
+</script>
+</body>
+</html>
